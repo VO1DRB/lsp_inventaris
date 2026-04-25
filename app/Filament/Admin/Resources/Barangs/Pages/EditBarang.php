@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Filament\Admin\Resources\Barangs\Pages;
+
+use App\Filament\Admin\Resources\Barangs\BarangResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditBarang extends EditRecord
+{
+    protected static string $resource = BarangResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            DeleteAction::make(),
+        ];
+    }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        $data['updated_at'] = now(); // paksa update
+        return $data;
+    }
+}
